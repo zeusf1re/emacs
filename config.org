@@ -316,8 +316,8 @@ made with the normal-state commands instead.
          '("r d T" . org-roam-dailies-capture-tomorrow)
          '("r d Y" . org-roam-dailies-capture-yesterday)
          '("r t" . org-roam-tag-add)
-         '("r G " . org-roam-graph)
-         '("r g " . org-roam-ui-open)
+         '("r G" . org-roam-graph)
+         '("r g" . org-roam-ui-open)
          '("r u" . org-roam-ui-open)
          '("r k" . my/kill-org-roam-buffers))
 
@@ -1017,8 +1017,6 @@ in Meow normal state; insert state keeps Org's own =org-return=.
       (let* ((element (org-element-context))
              (item    (org-element-lineage element '(item) t)))
         (cond
-         ((eq major-mode 'sqlite-mode)
-          (call-interactively 'sqlite-mode-list-data))
          ((eq 'link (org-element-type element))
           (org-open-at-point-global))
          ((org-at-table-p)
@@ -1048,13 +1046,6 @@ in Meow normal state; insert state keeps Org's own =org-return=.
 
 
     (defun my/org-tab-dwim ()
-      "TAB: toggle checkbox on checkbox items, `org-cycle' otherwise."
-      (interactive)
-      (if (my/org-item-checkbox-p)
-          (call-interactively #'my/org-toggle-checkbox-3way)
-        (call-interactively #'org-cycle)))
-
-    (defun my/org-tab-dwim_v2 ()
       "TAB: toggle checkbox on checkbox items, `org-cycle' otherwise."
       (interactive)
       (if (my/org-item-checkbox-p)
@@ -1213,8 +1204,7 @@ values are in =custom.el=.
   ;; ======= org-mode stilisation =======
   (use-package org-modern
     :ensure t
-    :hook ((org-mode . org-modern-mode)
-           (org-agenda-finalize . org-modern-agenda))
+    :hook (org-mode . org-modern-mode)
     :config
     ;; --- Static star icons ---
     (setq org-modern-star 'replace)
@@ -1439,6 +1429,12 @@ search.
     (setq org-agenda-files (append project-files
                                    (list (expand-file-name "~/org/roam/daily/"))
                                    (list (expand-file-name "~/org/tasks.org"))))))
+
+;; Заполнить `org-agenda-files' сразу после загрузки org-roam, чтобы
+;; dashboard успел показать agenda-элементы до первого вызова org-agenda.
+(with-eval-after-load 'org-roam
+  (my/org-roam-refresh-agenda-list))
+
 ;; Обновлять список при запуске org-agenda
 (add-hook 'org-agenda-mode-hook #'my/org-roam-refresh-agenda-list)
 
@@ -1667,7 +1663,7 @@ day, TAB shows details, and =x= refreshes the calendar.
               (when (fboundp 'meow--enable)
                 (meow--enable)))))
 
-(autoload 'calfw-open-org-calendar "calfw-org" "Open Org Calendar" t)
+(autoload 'calfw-org-open-calendar "calfw-org" "Open Org Calendar" t)
 
 (use-package calfw-org
   :ensure t)
@@ -1780,7 +1776,7 @@ startup.
 
     (setq dashboard-items '((agenda . 5)))
 
-  (setq dashboard-agenda-sort-strategy '((time-up)))
+  (setq dashboard-agenda-sort-strategy '(time-up))
 
   (setq dashboard-show-shortcuts nil)
 (setq dashboard-footer-messages nil)
@@ -2036,7 +2032,6 @@ silently, and deleted files go to the Trash.
       :config
       ;; ---- внешний вид ----
       (setq dirvish-attributes '(nerd-icons vc-state file-size file-time))
-      (setq dirvish-subtree-state-style 'nerd)
       (setq dirvish-path-separators '("  " "  " "  "))
 
       ;; ---- fd ----
