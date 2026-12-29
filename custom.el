@@ -32,4 +32,7 @@
  '(org-modern-todo ((t (:background "#DCA561" :foreground "#1f1f28" :weight bold))))
  '(org-scheduled ((t (:foreground "#98BB6C"))))
  '(org-scheduled-today ((t (:foreground "#98BB6C"))))
- '(org-verbatim ((t (:foreground "#b6927b" :background nil)))))
+ '(org-verbatim ((t (:foreground "#b6927b" :background nil))))
+ '(font-lock-warning-face ((t (:foreground "#c4746e" :weight bold))))
+ ;;org-scheduled-previously
+ )

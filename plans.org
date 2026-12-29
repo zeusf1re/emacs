@@ -11,10 +11,8 @@
 ** TODO [#B] Email                                            :connection:
 ** TODO [#C] Исправить org-roam-ui                             :task:roam:
 ** TODO completed tasks in Dailies                           :roam:agenda:
-** TODO [#A] focus on Compilation buffer
-* Бэклог и идеи                                                     :backlog:
-** TODO [#C] Попробовать vertico-multiform                    :completion:
-
+** TODO disable org-tidy in capture                           :agenda:org:
+** TODO Text scaling :ui:
 * Архивчик :done:
 ** DONE Изучить org-super-agenda                                   :agenda:
 ** DONE gc -> comment                                              :keybind:
@@ -87,3 +85,4 @@ org TODO Clear "Urgent" section
 ** DONE [#B] Evil-mode в compilation minibuffer                       :evil:
 - Note taken on [2026-11-10 Tue 00:31] \\
   нe evil а *MEOW* !!!
+** DONE [#A] focus on Compilation buffer
